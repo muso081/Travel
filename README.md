@@ -1,5 +1,7 @@
 # TravelTogether
 
+**Project proposal:** [muso081.github.io/Travel/proposal](https://muso081.github.io/Travel/proposal/) · **Notes:** [PROJECT_NOTES.md](PROJECT_NOTES.md) · **Use cases:** [USE_CASES.md](USE_CASES.md)
+
 A small travel planner that runs entirely in the browser. Pick a destination, create a trip, then plan the days, the money and the packing list in one place. It is plain HTML, CSS and JavaScript: no frameworks, no build step, no server, no API keys. Everything you enter stays in your own browser.
 
 | Page | What it does | Files |
