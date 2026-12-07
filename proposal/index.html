@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelTogether — Project Proposal</title>
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Overpass"; src: url("../fonts/overpass.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Overpass"; src: url("../fonts/overpass-cyrillic.woff") format("woff"); font-weight: 100 900; font-display: swap; unicode-range: U+0400-04FF; }
+  :root {
+    --ink: #0C0C1D; --muted: #4A4C66; --line: #D9DCEF; --paper: #F6F6FF; --card: #FFFFFF;
+    --blue: #4040F2; --blue-soft: #E7E7FF; --ok: #127A4B; --ok-soft: #E2F5EC;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Overpass", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 17px; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { background: radial-gradient(circle at 85% 20%, #4040F2 0, rgba(64,64,242,0) 55%), var(--ink); position: relative; color: #fff; }
+  .hero .wrap { position: relative; padding-top: 72px; padding-bottom: 72px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; color: #B9BAFF; margin: 0 0 12px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -.02em; }
+  .hero p.lede { font-size: 20px; max-width: 560px; margin: 0 0 28px; color: #E4E5F7; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: #fff; color: var(--ink); }
+  .btn.ghost { border: 1.5px solid rgba(255,255,255,.6); color: #fff; }
+  .btn:focus-visible { outline: 3px solid #B9BAFF; outline-offset: 3px; }
+
+  nav.toc { position: sticky; top: 0; z-index: 2; background: rgba(246,246,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 20px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; white-space: nowrap; }
+  nav.toc a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--blue); }
+
+  section { padding: 56px 0 8px; scroll-margin-top: 56px; }
+  h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+  h2 .num { color: var(--blue); margin-right: 10px; }
+  h3 { font-size: 20px; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  .sub { color: var(--muted); margin-bottom: 24px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+  .card .label { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 700; color: var(--blue); margin: 0 0 6px; }
+  .card h3 { margin: 0 0 6px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .slides { aspect-ratio: 16 / 9; width: 100%; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #EEEFFC; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+  .tag.next { background: var(--blue-soft); color: var(--blue); }
+
+  ul.clean { padding-left: 20px; margin: 0 0 14px; }
+  ul.clean li { margin-bottom: 6px; }
+
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; background: #fff; }
+  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
+  figcaption b { color: var(--ink); }
+
+  footer { margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Web Programming · Team project proposal</p>
+    <h1>TravelTogether</h1>
+    <p class="lede">One website where a group plans a whole trip together: where to go, what to do each day, what it costs and what to pack.</p>
+    <div class="btns">
+      <a class="btn primary" href="../index.html">Open the live site</a>
+      <a class="btn ghost" href="https://github.com/muso081/Travel">GitHub repository</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#slides">Slides</a>
+    <a href="#team">Team</a>
+    <a href="#idea">Idea</a>
+    <a href="#features">Features</a>
+    <a href="#pages">Pages</a>
+    <a href="#tech">Technology</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#repo">Repository</a>
+    <a href="#links">Links</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="slides">
+    <h2><span class="num">01</span>Presentation slides</h2>
+    <p class="sub">The 21 slides we present in class. <a href="TravelTogether_Presentation.pdf">Open or download the PDF</a>.</p>
+    <iframe class="slides" src="TravelTogether_Presentation.pdf" title="TravelTogether presentation slides (PDF)"></iframe>
+  </section>
+
+  <section id="team">
+    <h2><span class="num">02</span>Team</h2>
+    <p class="sub">Who built which part (from our commit history) and who presents it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Member</th><th>Student ID</th><th>Built</th><th>Presents</th><th>GitHub</th></tr></thead>
+        <tbody>
+          <tr><td><b>Muhammadmuso</b></td><td>202637351</td><td>Explore page and destination details, ready-made plans, admin page, accounts and database (Supabase), the redesign, four languages, GitHub Pages setup</td><td>Slides 1–9: the idea, features, Explore, design, languages</td><td><a href="https://github.com/muso081">muso081</a></td></tr>
+          <tr><td><b>Bisyorbek</b></td><td>202537259</td><td>First versions of the Itinerary and Packing pages, and the first home page</td><td>Slides 10–14: Itinerary, Budget, Packing, phones, small details</td><td><a href="https://github.com/bisyorbek2006">bisyorbek2006</a></td></tr>
+          <tr><td><b>Nazarbek</b></td><td>202637334</td><td>First version of the Budget page and the logo</td><td>Slides 15–20: architecture, database, sync, admin, bugs, next steps</td><td><a href="https://github.com/rajabbaevnazarbek21-glitch">rajabbaevnazarbek21-glitch</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="idea">
+    <h2><span class="num">03</span>The idea</h2>
+    <p class="sub">What we are building, the problem behind it, and who it is for.</p>
+
+    <h3>Project concept</h3>
+    <p>TravelTogether is a travel planner for groups of friends or families. The group picks a destination, starts from a ready-made plan, and then shares one daily schedule, one budget and one packing list.</p>
+    <p>It works in the browser on any device, in English, Russian, Korean and Uzbek, with a light and a dark theme. You can use it without an account; with an account, your trips are saved online and follow you to any device.</p>
+
+    <h3>The problem it solves</h3>
+    <div class="grid3">
+      <div class="card"><p class="label">The schedule</p><h3>Lost in a group chat</h3><p>Plans change in messages, and nobody knows which one is the latest.</p></div>
+      <div class="card"><p class="label">The money</p><h3>In one person's spreadsheet</h3><p>The others cannot see what is paid and what each of them owes.</p></div>
+      <div class="card"><p class="label">The packing list</p><h3>In someone's notes</h3><p>So on the day of the trip, someone forgets the charger or the passport.</p></div>
+    </div>
+    <p style="margin-top:16px;"><b>TravelTogether puts all three in one place, shared by the whole group.</b></p>
+
+    <h3>Target users</h3>
+    <p>Students and young people planning a short trip together, usually two to six travelers who want to agree on the plan, split the costs fairly and make sure nobody forgets anything. The four languages make it usable for international student groups like ours.</p>
+  </section>
+
+  <section id="features">
+    <h2><span class="num">04</span>Core features</h2>
+    <p class="sub">Everything in the first table already works on the live site.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>What it does</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>Explore</b></td><td>18 destinations with real photos, search with suggestions as you type, region and activity filters, favourites.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Destination details</b></td><td>Highlights, best time to go, ideal length of stay, cost level and sample daily costs.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Ready-made plans</b></td><td>Saver, Classic, Comfort and Luxury plans, cheapest first. Choosing one fills in the itinerary and the budget.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Itinerary</b></td><td>A day-by-day schedule with times, places and notes, a time bar for each day, free time between activities, sorting and printing.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Budget</b></td><td>A spending limit, paid and planned expenses, spending by category and by day, and the cost per traveler.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Packing</b></td><td>A shared checklist with progress for each traveler and ready-made templates.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Accounts</b></td><td>Sign up with email. Trips made before logging in are added to the account and synced to any device.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Admin page</b></td><td>Admins add, edit and remove destinations with a real photo; normal users never see it.</td><td><span class="tag">Done</span></td></tr>
+          <tr><td><b>Languages and themes</b></td><td>English, Russian, Korean and Uzbek; light and dark theme; the choice is remembered.</td><td><span class="tag">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Next steps</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>What it would do</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>Real-time editing</b></td><td>Friends see each other's changes at once.</td><td><span class="tag next">Next</span></td></tr>
+          <tr><td><b>Invite links</b></td><td>Share a trip with the group in one link.</td><td><span class="tag next">Next</span></td></tr>
+          <tr><td><b>Live prices</b></td><td>Real flight and hotel prices inside the plans.</td><td><span class="tag next">Next</span></td></tr>
+          <tr><td><b>Day map</b></td><td>Each day's activities shown on a map.</td><td><span class="tag next">Next</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pages">
+    <h2><span class="num">05</span>The pages</h2>
+    <p class="sub">Screenshots from the live site.</p>
+    <div class="shots">
+      <figure><img src="img/explore.jpg" alt="Explore page: Where are we going? with a search bar over a photo of a lake temple" loading="lazy" width="1400" height="875"><figcaption><b>Explore</b> · pick a place or search for one.</figcaption></figure>
+      <figure><img src="img/plans.jpg" alt="Choose a plan: Saver, Classic and Comfort plans for Lisbon with prices per person" loading="lazy" width="1400" height="875"><figcaption><b>Plans</b> · compare ready-made trips, cheapest first.</figcaption></figure>
+      <figure><img src="img/itinerary.jpg" alt="Itinerary page with day tabs, a time bar and a list of activities" loading="lazy" width="1400" height="875"><figcaption><b>Itinerary</b> · one schedule the whole group sees.</figcaption></figure>
+      <figure><img src="img/budget.jpg" alt="Budget page in the dark theme with remaining money, spending by category and an expense form" loading="lazy" width="1400" height="875"><figcaption><b>Budget</b> · where the money goes and the cost per traveler.</figcaption></figure>
+      <figure><img src="img/packing.jpg" alt="Packing page with overall progress, progress per category and per traveler" loading="lazy" width="1400" height="875"><figcaption><b>Packing</b> · one checklist, progress for each person.</figcaption></figure>
+      <figure><img src="img/admin.jpg" alt="Admin page with a table of destinations, their photos and edit buttons" loading="lazy" width="1400" height="875"><figcaption><b>Admin</b> · manage the destinations.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2><span class="num">06</span>Technology stack</h2>
+    <p class="sub">A static website with a cloud database behind it. No framework and no server of our own.</p>
+    <div class="grid2">
+      <div class="card"><p class="label">Front end</p><h3>HTML, CSS, JavaScript</h3><p>Plain JavaScript with no framework. Each page has its own HTML, CSS and JS file, so each of us could work on our own page.</p></div>
+      <div class="card"><p class="label">Design</p><h3>Liquid glass CSS</h3><p>See-through glass panels, a floating header, light and dark themes, and the Overpass typeface.</p></div>
+      <div class="card"><p class="label">Back end</p><h3>Supabase</h3><p>Accounts (Auth) and a Postgres database. Row-level security makes sure each user can read and change only their own trips, and only admins can change destinations.</p></div>
+      <div class="card"><p class="label">Hosting</p><h3>GitHub Pages</h3><p>The site is served straight from the <code>main</code> branch. Every push updates the live site.</p></div>
+      <div class="card"><p class="label">Languages</p><h3>Our own translations</h3><p>Russian, Korean and Uzbek dictionaries in the <code>i18n</code> folder, with plurals and local date and money formats.</p></div>
+      <div class="card"><p class="label">Photos</p><h3>Wikipedia</h3><p>The 18 built-in destinations use photos stored in the repository; the admin page can find a photo for a new place on Wikipedia.</p></div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2><span class="num">07</span>Timeline</h2>
+    <p class="sub">What we did and when, from the commit history.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Milestone</th><th>By</th></tr></thead>
+        <tbody>
+          <tr><td>Nov 3</td><td>Project started: repository and first pages</td><td>Muhammadmuso</td></tr>
+          <tr><td>Nov 4</td><td>First Budget page</td><td>Nazarbek</td></tr>
+          <tr><td>Nov 6</td><td>First Itinerary and Packing pages, home page styling, logo</td><td>Bisyorbek</td></tr>
+          <tr><td>Nov 16–17</td><td>Itinerary buttons fixed; site moved to the repository root for GitHub Pages</td><td>Muhammadmuso, Nazarbek</td></tr>
+          <tr><td>Nov 18</td><td>Redesign; destination details with plans that build the whole trip; real landmark photos</td><td>Muhammadmuso</td></tr>
+          <tr><td>Nov 22</td><td>Admin page; accounts and database with Supabase; Liquid Glass design</td><td>Muhammadmuso</td></tr>
+          <tr><td>Nov 23</td><td>Search suggestions as you type; English, Russian, Korean and Uzbek</td><td>Muhammadmuso</td></tr>
+          <tr><td>Next</td><td>Real-time editing, invite links, live prices, day map</td><td>Whole team</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="repo">
+    <h2><span class="num">08</span>Repository</h2>
+    <p class="sub">How the code is organised.</p>
+    <ul class="clean">
+      <li><b>One folder, side by side:</b> every page's HTML, CSS and JS file sits in the repository root, so GitHub Pages can serve <code>index.html</code> directly.</li>
+      <li><b>README.md:</b> explains every page, how the pages share the active trip, how to run the site locally and how to deploy it.</li>
+      <li><b>database.sql:</b> the Supabase tables and the row-level security rules.</li>
+      <li><b>i18n/ and photos/:</b> the translations and the destination photos.</li>
+      <li><b>Branch:</b> <code>main</code> is the live site; changes come in through commits and pull requests.</li>
+    </ul>
+  </section>
+
+  <section id="links">
+    <h2><span class="num">09</span>Links</h2>
+    <ul class="clean">
+      <li><b>Live site:</b> <a href="https://muso081.github.io/Travel/">muso081.github.io/Travel</a></li>
+      <li><b>Repository:</b> <a href="https://github.com/muso081/Travel">github.com/muso081/Travel</a></li>
+      <li><b>README:</b> <a href="https://github.com/muso081/Travel#readme">setup, page structure and deployment</a></li>
+      <li><b>Slides:</b> <a href="TravelTogether_Presentation.pdf">TravelTogether_Presentation.pdf</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">TravelTogether · Web Programming team project, Gachon University · Proposal page updated December 2026</div>
+</footer>
+
+</body>
+</html>
